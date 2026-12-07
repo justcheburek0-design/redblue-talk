@@ -4,7 +4,7 @@ import '../src/index.css'
 export const metadata: Metadata = {
   title: 'RED & BLUE Talk',
   description: 'Бесплатный разговорный клуб английского языка для подростков и студентов.',
-  icons: { icon: '/redblue/favicon.svg' },
+  icons: { icon: `${process.env.REDBLUE_BASE_PATH ?? '/redblue'}/favicon.svg` },
 }
 
 export const viewport: Viewport = {

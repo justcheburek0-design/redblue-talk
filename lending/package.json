@@ -12,6 +12,8 @@
     "typecheck": "tsc --noEmit",
     "verify:hero": "node scripts/verify-hero.cjs",
     "verify:figma-hero": "node scripts/verify-figma-hero.cjs",
+    "verify:public": "node scripts/verify-public.cjs",
+    "verify:dev-service": "python3 scripts/verify-dev-service.py",
     "serve:export": "node scripts/serve-static-export.cjs"
   },
   "dependencies": {

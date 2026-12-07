@@ -1,4 +1,6 @@
 lending/node_modules/
 lending/dist/
+__pycache__/
+*.pyc
 *.log
 .DS_Store

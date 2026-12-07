@@ -4,7 +4,8 @@ import { useState } from 'react'
 
 type Theme = 'dark' | 'light'
 
-const asset = (path: string) => `/redblue/${path.replace(/^\//, '')}`
+const basePath = process.env.NEXT_PUBLIC_REDBLUE_BASE_PATH ?? '/redblue'
+const asset = (path: string) => `${basePath}/${path.replace(/^\//, '')}`
 
 const nav = [
   ['Для кого', 'about'], ['Форматы', 'formats'], ['Расписание', 'schedule'],

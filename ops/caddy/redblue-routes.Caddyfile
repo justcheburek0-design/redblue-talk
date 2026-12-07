@@ -1,0 +1,17 @@
+# Reviewable RED & BLUE route baseline for the just.m-br.ru site block.
+# The production route is static. The development route is a separate proxy.
+
+@redblue_dev path /redblue-dev /redblue-dev/*
+handle @redblue_dev {
+    reverse_proxy 172.31.0.1:4175 {
+        header_up -Origin
+    }
+}
+
+@redblue path /redblue /redblue/*
+handle @redblue {
+    uri strip_prefix /redblue
+    root * /srv/sites/just.m-br.ru/redblue
+    try_files {path} /index.html
+    file_server
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=RED & BLUE Talk Next.js development server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/srv/redblue-dev/lending
+Environment=NODE_ENV=development
+Environment=REDBLUE_BASE_PATH=/redblue-dev
+ExecStartPre=/usr/bin/rsync -a --delete --exclude=.git --exclude=node_modules --exclude=.next --exclude=out /root/redbluetalk/ /srv/redblue-dev/
+ExecStart=/usr/local/bin/bun run dev --hostname 0.0.0.0 --port 4175
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target
